@@ -1,0 +1,1103 @@
+:root {
+    --primary-color: #8c52ff;
+    /* Púrpura cósmico */
+    --secondary-color: #00d2ff;
+    /* Cian brillante */
+    --accent-color: #ff007f;
+    /* Rosa neón opcional */
+    --text-main: #ffffff;
+    --text-muted: #b4b9d0;
+    --glass-bg: rgba(16, 18, 27, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --bg-dark: #05050A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Fondo del Cosmos --- */
+/* Se utiliza un pseudo-elemento fijo para el fondo espectacular, lo que permite mejor rendimiento al scrollear */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/cosmos_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -10;
+    /* Oscurecemos un poco la imagen de fondo para garantizar contraste con el texto */
+    box-shadow: inset 0 0 0 2000px rgba(5, 5, 10, 0.6);
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* --- Astronauta Explorador --- */
+.lost-astronaut {
+    position: fixed;
+    top: -100px;
+    left: -100px;
+    font-size: 3rem;
+    /* Lo hacemos un poco más pequeño */
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    /* Ajustamos el tiempo del recorrido y le añadimos un filtro suave */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2)) opacity(0.5);
+    animation: exploreSpace 50s linear infinite, floatSpaceman 4s ease-in-out infinite alternate;
+}
+
+/* Animación de ruta por toda la pantalla (con parpadeos de opacidad) */
+@keyframes exploreSpace {
+    0% {
+        top: 10%;
+        left: -20%;
+        transform: rotate(0deg);
+        opacity: 0;
+    }
+
+    5% {
+        top: 20%;
+        left: 0%;
+        transform: rotate(15deg);
+        opacity: 0.5;
+    }
+
+    /* Aparece */
+    20% {
+        top: 35%;
+        left: 30%;
+        transform: rotate(45deg);
+        opacity: 0.5;
+    }
+
+    25% {
+        top: 40%;
+        left: 40%;
+        transform: rotate(60deg);
+        opacity: 0;
+    }
+
+    /* Desaparece */
+
+    40% {
+        top: 15%;
+        left: 60%;
+        transform: rotate(120deg);
+        opacity: 0;
+    }
+
+    45% {
+        top: 30%;
+        left: 70%;
+        transform: rotate(150deg);
+        opacity: 0.4;
+    }
+
+    /* Aparece de nuevo */
+    60% {
+        top: 70%;
+        left: 90%;
+        transform: rotate(210deg);
+        opacity: 0.4;
+    }
+
+    65% {
+        top: 80%;
+        left: 110%;
+        transform: rotate(240deg);
+        opacity: 0;
+    }
+
+    /* Se vuelve a ir */
+
+    80% {
+        top: 80%;
+        left: -10%;
+        transform: rotate(300deg);
+        opacity: 0;
+    }
+
+    85% {
+        top: 60%;
+        left: 10%;
+        transform: rotate(320deg);
+        opacity: 0.5;
+    }
+
+    /* Última aparición cruzada */
+    95% {
+        top: 20%;
+        left: 50%;
+        transform: rotate(380deg);
+        opacity: 0.5;
+    }
+
+    100% {
+        top: -10%;
+        left: 70%;
+        transform: rotate(400deg);
+        opacity: 0;
+    }
+}
+
+/* Animación de flotabilidad interna */
+@keyframes floatSpaceman {
+    0% {
+        margin-top: 0px;
+    }
+
+    100% {
+        margin-top: -20px;
+    }
+}
+
+/* --- Nav --- */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    z-index: 1000;
+    background: rgba(10, 10, 15, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links li a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 1.05rem;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* --- Typography & Buttons --- */
+h1.title {
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+h1.title span {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 1.2rem;
+}
+
+.description {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 550px;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    box-shadow: 0 4px 20px rgba(140, 82, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.primary-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 210, 255, 0.5);
+}
+
+.primary-btn:hover::before {
+    opacity: 1;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--secondary-color);
+}
+
+.secondary-btn:hover {
+    background: rgba(0, 210, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+    border-color: var(--text-main);
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    position: relative;
+}
+
+.floating-element {
+    animation: float 8s ease-in-out infinite;
+    display: none;
+    margin-right: 5%;
+}
+
+@media (min-width: 900px) {
+    .floating-element {
+        display: block;
+    }
+}
+
+.glass-orb {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 60px rgba(140, 82, 255, 0.3), inset 0 0 30px rgba(0, 210, 255, 0.2);
+    position: relative;
+}
+
+.ufo-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Esto recorta el contenido para no salirse de la burbuja */
+}
+
+.ufo {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    font-size: 3.5rem;
+    z-index: 3;
+    animation: ufo-hover 2s ease-in-out infinite alternate;
+}
+
+@keyframes ufo-hover {
+    0% {
+        transform: translateX(-50%) translateY(0) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(-10px) rotate(5deg);
+    }
+}
+
+.beam {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 200px;
+    background: linear-gradient(to bottom, rgba(0, 210, 255, 0.7), rgba(0, 210, 255, 0));
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    z-index: 2;
+    animation: beam-pulse 0.5s infinite alternate;
+}
+
+@keyframes beam-pulse {
+    0% {
+        opacity: 0.6;
+        filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5));
+    }
+
+    100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 20px rgba(0, 210, 255, 1));
+    }
+}
+
+.cow {
+    position: absolute;
+    font-size: 2rem;
+    z-index: 1;
+    bottom: -40px;
+    left: 50%;
+    opacity: 0;
+}
+
+/* Ciclo de 6 segundos. Cada vaca se retrasa 2 segundos para dar un flujo continuo */
+.cow1 {
+    animation: abduct 6s linear infinite;
+}
+
+.cow2 {
+    animation: abduct 6s linear infinite 2s;
+}
+
+.cow3 {
+    animation: abduct 6s linear infinite 4s;
+}
+
+@keyframes abduct {
+    0% {
+        bottom: -40px;
+        opacity: 0;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+    }
+
+    10% {
+        bottom: 0px;
+        opacity: 1;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+    }
+
+    30% {
+        bottom: 80px;
+        opacity: 1;
+        transform: translateX(-50%) scale(0.5) rotate(360deg);
+    }
+
+    35% {
+        bottom: 90px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0) rotate(720deg);
+    }
+
+    100% {
+        bottom: -40px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0) rotate(720deg);
+    }
+}
+
+.glass-orb::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    right: -10%;
+    bottom: -10%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    animation: spin 30s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-40px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Secciones Comunes --- */
+main section {
+    padding: 120px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    font-weight: 900;
+}
+
+.section-title span {
+    color: var(--secondary-color);
+}
+
+/* --- About Section --- */
+.about-section {
+    border-radius: 40px;
+    padding: 5rem;
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    /* Mantiene el cometa confinado a esta caja */
+}
+
+/* Animación del Cometa Fugaz */
+.shooting-star {
+    position: absolute;
+    width: 300px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%);
+    transform: rotate(25deg);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shooting-star::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8), 0 0 30px 10px rgba(0, 212, 255, 0.6);
+}
+
+.about-section.visible .shooting-star {
+    animation: shootingStarAnim 5s ease-out infinite 0.5s;
+}
+
+@keyframes shootingStarAnim {
+    0% {
+        left: -10%;
+        top: 10%;
+        opacity: 1;
+    }
+
+    20% {
+        left: 110%;
+        top: 60%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 110%;
+        top: 60%;
+        opacity: 0;
+    }
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.about-text h2 span {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.stat-box {
+    padding: 2.5rem;
+    border-radius: 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stat-box:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 15px 30px rgba(140, 82, 255, 0.2);
+}
+
+.stat-box h3 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, var(--text-main), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-box p {
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* --- Projects Section --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.project-card {
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(15, 15, 20, 0.5);
+    border: 1px solid var(--glass-border);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(140, 82, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.project-img {
+    height: 280px;
+    width: 100%;
+    background-color: #1a1a24;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover en imágenes (placeholder por ahora) */
+.project-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.project-card:hover .project-img::after {
+    opacity: 1;
+}
+
+/* Contenedor del Alien en el Placeholder */
+.alien-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    /* Dejamos que el card maneje el hover */
+}
+
+/* Interacción Hover de Aliens */
+.project-card:hover .alien-container.alien-1 {
+    transform: translate(-50%, -60%) scale(1.3) rotate(15deg);
+}
+
+.project-card:hover .alien-container.alien-2 {
+    animation: alienJump 0.4s steps(2, end) infinite;
+}
+
+@keyframes alienJump {
+    0% {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    100% {
+        transform: translate(-50%, -70%) scale(1.3);
+    }
+}
+
+.project-card:hover .alien-container.alien-3 {
+    transform: translate(-50%, -50%) scale(1.3) rotate(360deg);
+}
+
+/* Interacción Clic de Aliens */
+.project-card:active .alien-container {
+    transform: translate(-50%, -50%) scale(0.8) !important;
+    transition: transform 0.1s;
+}
+
+/* Planetas Nativos (Detrás de los aliens) */
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 1;
+    /* Detrás del z-index: 2 del alien-container */
+    box-shadow: inset -15px -15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease;
+}
+
+/* Planeta 1 (Alien gris): Planeta rocoso / Marte */
+.planet-1 {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle at 30% 30%, #e87b64, #733124);
+}
+
+/* Planeta 2 (👾): Planeta Gaseoso Pixelado/Cyberpunk */
+.planet-2 {
+    width: 160px;
+    height: 160px;
+    background: repeating-linear-gradient(45deg, #1abc9c, #1abc9c 10px, #16a085 10px, #16a085 20px);
+    border-radius: 50%;
+    /* Añadiendo un anillo de Saturno improvisado al planeta 2 */
+}
+
+.planet-2::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 40px;
+    border-top: 4px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    box-shadow: 0 0 10px rgba(26, 188, 156, 0.5);
+}
+
+/* Planeta 3 (🤖): Luna Mecánica / Metálica */
+.planet-3 {
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle at 40% 40%, #c0cfd6, #5f707a);
+    box-shadow: inset -20px -20px 40px rgba(0, 0, 0, 0.8), inset 5px 5px 10px rgba(255, 255, 255, 0.5);
+    /* Simulando cráteres/tuercas */
+    background-image: radial-gradient(circle at 20% 70%, rgba(0, 0, 0, 0.3) 10%, transparent 15%),
+        radial-gradient(circle at 70% 30%, rgba(0, 0, 0, 0.4) 15%, transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.2) 8%, transparent 12%);
+}
+
+/* Efecto hover suave en los planetas al tocar la tarjeta */
+.project-card:hover .planet {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: inset -10px -10px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+/* Gradients bonitos para los placeholders de los proyectos */
+.placeholder-img1 {
+    background: radial-gradient(circle at top right, #3a1c71, #d76d77, #ffaf7b);
+}
+
+.placeholder-img2 {
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+}
+
+.placeholder-img3 {
+    background: radial-gradient(circle at bottom center, #c31432, #240b36);
+}
+
+.project-info {
+    padding: 2.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    flex-grow: 1;
+}
+
+.link-btn {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.link-btn:hover {
+    color: var(--text-main);
+    transform: translateX(10px);
+}
+
+/* --- Footer / Contact --- */
+footer {
+    padding: 80px 5% 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-content {
+    border-radius: 40px;
+    padding: 5rem 4rem;
+    text-align: center;
+    width: 100%;
+    max-width: 1100px;
+    background: linear-gradient(135deg, rgba(20, 20, 30, 0.7), rgba(10, 10, 15, 0.9));
+    border: 1px solid rgba(140, 82, 255, 0.3);
+    position: relative;
+    /* Para las Pléyades */
+    overflow: hidden;
+    /* Evita que las estrellas se salgan de la caja */
+}
+
+/* --- Lluvia de Pléyades (Estrellas Fugaces en el Footer) --- */
+.pleiades {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    /* Que no bloqueen clics */
+    z-index: 0;
+    transform: rotate(30deg);
+    /* Lluvia en diagonal */
+}
+
+.footer-content>*:not(.pleiades) {
+    position: relative;
+    z-index: 1;
+    /* Pone el texto y botones por encima de la lluvia */
+}
+
+.pleiades span {
+    position: absolute;
+    width: 15px;
+    /* Longitud máxima de cola */
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px #00d2ff);
+    animation: meteorRain 3s linear infinite;
+    opacity: 0;
+}
+
+.pleiades span::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    /* Cabeza brillante del meteoro */
+}
+
+/* Posicionar y retrasar cada estrella para que parezca una lluvia */
+.pleiades span:nth-child(1) {
+    top: -20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 4s;
+}
+
+.pleiades span:nth-child(2) {
+    top: 10%;
+    left: -20%;
+    animation-delay: 1.2s;
+    animation-duration: 3s;
+    width: 25px;
+}
+
+.pleiades span:nth-child(3) {
+    top: 40%;
+    left: -10%;
+    animation-delay: 2.5s;
+    animation-duration: 3.5s;
+    width: 10px;
+}
+
+.pleiades span:nth-child(4) {
+    top: -30%;
+    left: 40%;
+    animation-delay: 0.8s;
+    animation-duration: 2.8s;
+}
+
+.pleiades span:nth-child(5) {
+    top: 20%;
+    left: 60%;
+    animation-delay: 3.1s;
+    animation-duration: 4.5s;
+    width: 30px;
+}
+
+@keyframes meteorRain {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(1200px);
+        opacity: 0;
+    }
+}
+
+.footer-content h2 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.footer-content p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.socials {
+    margin: 3.5rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.socials a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transition: width 0.3s;
+    border-radius: 3px;
+}
+
+.socials a:hover {
+    color: var(--secondary-color);
+}
+
+.socials a:hover::after {
+    width: 100%;
+}
+
+.copyright {
+    font-size: 0.9rem !important;
+    margin-top: 2rem !important;
+    margin-bottom: 0 !important;
+    opacity: 0.6;
+}
+
+/* --- Animaciones CSS Intersect --- */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1), transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.fade-in {
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* JS añade .visible cuando scrolleas */
+.visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 1024px) {
+    .about-section {
+        padding: 4rem 3rem;
+    }
+
+    .about-grid {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 850px) {
+    .nav-links {
+        display: none;
+    }
+
+    /* En un proyecto real añadirías menú hamburguesa aquí */
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .description {
+        margin: 0 auto 2.5rem auto;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-text h2 {
+        margin-bottom: 2rem;
+    }
+
+    .floating-element {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .socials {
+        gap: 1.5rem;
+    }
+}
